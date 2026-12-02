@@ -1,0 +1,28 @@
+:root{--g1:#1f7a3a;--g2:#49a84f;--sun:#ffd84a;--ink:#16311d;--bg:#f4fbe9;--card:#fff;--br:#9a5b2c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--g1)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(180deg,#8fd3ff 0%,#d9f3ff 55%,var(--bg) 100%);position:relative;overflow:hidden;padding:40px 0 90px}
+.hero .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0 0 8px;line-height:1.1}
+.hero p{font-size:1.15rem;margin:0 0 20px;max-width:30em}
+.sun{position:absolute;right:8%;top:24px;width:90px;height:90px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 18px rgba(255,216,74,.3)}
+.hills{position:absolute;left:0;right:0;bottom:-1px;height:70px;background:
+ radial-gradient(60px 50px at 10% 100%,var(--g2) 98%,transparent) ,
+ radial-gradient(80px 60px at 35% 100%,var(--g1) 98%,transparent),
+ radial-gradient(70px 55px at 60% 100%,var(--g2) 98%,transparent),
+ radial-gradient(90px 65px at 88% 100%,var(--g1) 98%,transparent)}
+.btn{display:inline-block;background:var(--g1);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;border:0;box-shadow:0 4px 0 #14502a}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #14502a}
+section{padding:36px 0}
+h2{font-size:1.7rem;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(20,80,42,.1)}
+.card h3{margin:0 0 6px;font-size:1.1rem}
+.muted{color:#4d6b57;font-size:.92rem}
+.pill{display:inline-block;background:#e6f6d6;border-radius:999px;padding:2px 10px;font-size:.8rem;margin-right:6px}
+footer{padding:28px 0;color:#4d6b57;font-size:.92rem;border-top:1px solid #d7e8c4}
+footer a{margin-right:14px}
+.doc{max-width:720px;margin:0 auto;padding:30px 20px}
+.doc h1{margin-top:0}

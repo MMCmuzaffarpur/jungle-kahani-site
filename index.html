@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jungle Kahani - Bachchon ki Hindi Jungle Kahaniyan</title>
+<meta name="description" content="Roz ek nayi Hindi jungle kahani, Chintu Bandar ke saath. Bachchon ke liye seekh bhari animated stories.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap">
+    <svg width="170" height="170" viewBox="0 0 400 400" role="img" aria-label="Chintu Bandar">
+      <circle cx="60" cy="160" r="50" fill="#965c30" stroke="#3c2314" stroke-width="5"/><circle cx="60" cy="162" r="28" fill="#f5cd96"/>
+      <circle cx="340" cy="160" r="50" fill="#965c30" stroke="#3c2314" stroke-width="5"/><circle cx="340" cy="162" r="28" fill="#f5cd96"/>
+      <ellipse cx="200" cy="185" rx="140" ry="145" fill="#965c30" stroke="#3c2314" stroke-width="6"/>
+      <ellipse cx="200" cy="220" rx="105" ry="100" fill="#f5cd96"/>
+      <circle cx="155" cy="152" r="24" fill="#fff" stroke="#3c2314" stroke-width="4"/><circle cx="155" cy="156" r="11" fill="#3c2314"/>
+      <circle cx="245" cy="152" r="24" fill="#fff" stroke="#3c2314" stroke-width="4"/><circle cx="245" cy="156" r="11" fill="#3c2314"/>
+      <ellipse cx="200" cy="205" rx="20" ry="15" fill="#784632"/>
+      <path d="M160 250 Q200 290 240 250" fill="none" stroke="#3c2314" stroke-width="7" stroke-linecap="round"/>
+      <path d="M90 80 A110 70 0 0 1 310 80 Z" fill="#469632" stroke="#3c2314" stroke-width="5"/><rect x="70" y="80" width="260" height="18" fill="#37782f" stroke="#3c2314" stroke-width="4"/>
+    </svg>
+    <div>
+      <h1>Jungle Kahani</h1>
+      <p>Chintu Bandar ke saath roz ek nayi Hindi kahani: jungle ke dost, hasi-mazaak aur ek achhi seekh.</p>
+      <a id="chBtn" class="btn" href="#" style="display:none" rel="noopener">YouTube par dekho</a>
+    </div>
+  </div>
+  <div class="hills"></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Taaza kahaniyan</h2>
+    <div id="stories" class="grid"><div class="card muted">Kahaniyan load ho rahi hain...</div></div>
+  </section>
+
+  <section>
+    <h2>Is channel ke baare mein</h2>
+    <div class="card">
+      <p>Jungle Kahani bachchon ke liye banayi gayi Hindi kahaniyon ka channel hai. Har kahani mein jaanwar dost hote hain, thodi hansi hoti hai aur ant mein ek saaf seekh milti hai, jaise dosti, imaandari aur mehnat.</p>
+      <p class="muted">Kahaniyan AI ki madad se banayi jaati hain (kahani, awaaz aur tasveerein), aur video mein ye jaankari di jaati hai.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a>
+    <div>&copy; <span id="yr"></span> Jungle Kahani</div>
+  </div>
+</footer>
+
+<script>
+// Apna YouTube channel link yahan daalo (khaali rakho to button chhup jata hai)
+var CHANNEL_URL = "";
+// GitHub repo jahan roz ki history save hoti hai
+var HISTORY_URL = "https://raw.githubusercontent.com/MMCmuzaffarpur/jungle-kahani/main/state/history.json";
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+if (CHANNEL_URL) { var b = document.getElementById("chBtn"); b.href = CHANNEL_URL; b.style.display = "inline-block"; }
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+fetch(HISTORY_URL).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(list){
+  var box = document.getElementById("stories");
+  var items = list.slice(-12).reverse();
+  if (!items.length) throw 0;
+  box.innerHTML = items.map(function(h){
+    var id = h.uploads && h.uploads.youtube_long;
+    var link = id && id !== "FAILED" ? '<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(id) + '" target="_blank" rel="noopener">Video dekho</a>' : '';
+    return '<div class="card"><h3>' + esc(h.title) + '</h3><span class="pill">' + esc(h.date) + '</span><span class="pill">' + esc(h.minutes) + ' min</span><p>' + link + '</p></div>';
+  }).join("");
+}).catch(function(){
+  document.getElementById("stories").innerHTML = '<div class="card muted">Jaldi hi yahan roz ki nayi kahaniyan dikhengi.</div>';
+});
+</script>
+</body>
+</html>
